@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e6">
+  <title>Nytår 2026/27 — HINT</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17241f;
+      --paper: #f5f0e6;
+      --green: #164b3d;
+      --red: #d84c32;
+      --gold: #efbd54;
+      --muted: #6c756e;
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 0%, #fff8df 0, transparent 38rem),
+        var(--paper);
+    }
+
+    button { font: inherit; }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 38px 0 64px;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(26px, 6vw, 56px);
+      border: 2px solid var(--ink);
+      border-radius: 22px;
+      color: #fffaf0;
+      background: var(--green);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    header::after {
+      position: absolute;
+      right: 4%;
+      bottom: -74px;
+      width: 210px;
+      height: 210px;
+      border: 24px solid var(--gold);
+      border-radius: 50%;
+      content: "";
+      opacity: .9;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(2.4rem, 8vw, 5.2rem);
+      letter-spacing: -.065em;
+      line-height: .96;
+    }
+
+    .intro {
+      position: relative;
+      z-index: 1;
+      max-width: 550px;
+      margin: 20px 0 0;
+      color: #e4eee7;
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 34px 0 18px;
+    }
+
+    .progress {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: .92rem;
+      font-weight: 750;
+    }
+
+    .progress strong {
+      color: var(--red);
+      font-size: 1.65rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reset {
+      padding: 10px 15px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+      font-size: .85rem;
+      font-weight: 800;
+    }
+
+    .reset:hover, .reset:focus-visible { color: white; background: var(--ink); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      display: flex;
+      min-height: 190px;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 18px;
+      border: 2px solid var(--ink);
+      border-radius: 15px;
+      color: var(--ink);
+      background: #fffdf7;
+      box-shadow: 4px 4px 0 var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, opacity .2s ease, filter .2s ease;
+    }
+
+    .card:hover:not(.used) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .card:focus-visible, .reset:focus-visible, .used-button:focus-visible {
+      outline: 3px solid #287b63;
+      outline-offset: 4px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-number {
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    .badge {
+      padding: 5px 8px;
+      border-radius: 999px;
+      color: var(--green);
+      background: #e7f0e9;
+      font-size: .65rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .category {
+      margin: 21px 0 0;
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+
+    .hint {
+      margin-top: auto;
+      padding-top: 16px;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .forbidden {
+      display: block;
+      margin-top: 9px;
+      color: var(--red);
+      font-size: 1.12rem;
+      font-weight: 850;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .used-button {
+      align-self: flex-start;
+      margin-top: 14px;
+      padding: 8px 11px;
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      background: var(--green);
+      cursor: pointer;
+      font-size: .77rem;
+      font-weight: 800;
+    }
+
+    .card.used {
+      filter: blur(2px) grayscale(.75);
+      opacity: .43;
+      box-shadow: none;
+    }
+
+    .card.used:hover { transform: none; }
+    .card.used .badge { color: #fff; background: var(--red); }
+    .card.used .hint { color: var(--red); }
+
+    footer {
+      margin-top: 29px;
+      color: var(--muted);
+      font-size: .8rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .page { width: min(100% - 22px, 1120px); padding-top: 17px; }
+      .toolbar { align-items: flex-start; }
+      .card { min-height: 165px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">Nytår 2026/27 · selskabsspil</p>
+      <h1>HINT<br>forudsigelser</h1>
+      <p class="intro">Træk et kort, og få holdet til at gætte kategorien. Den røde tekst er ordet eller emnet, du ikke må sige. Tryk “Brugt”, når kortet er spillet.</p>
+    </header>
+
+    <section class="toolbar" aria-label="Spilstatus">
+      <div class="progress" aria-live="polite"><strong id="remaining">102</strong><span>kort tilbage</span></div>
+      <button class="reset" id="reset" type="button">Nulstil spil</button>
+    </section>
+
+    <section class="grid" id="cards" aria-label="Spillekort"></section>
+    <footer>Brug “Nulstil spil” for at gøre alle kort tilgængelige igen. Din fremgang gemmes automatisk på denne enhed.</footer>
+  </main>
+
+  <script>
+    const decks = [
+      ["Død og begravet", ["Pave Frans (2025)", "Dolly Parton", "Eva Smith", "Suzanne Bjærrehus", "Johnny Reimar", "Carl-Mar Møller"]],
+      ["Musik (DK)", ["Apacha Bryder Igennem", "Lyse nætter (Danmarks bedste sang)", "Christopher begynder at synge på dansk", "Nyt Gilli Album", "Katinka comeback (Kogepladen)", "Lukas Graham DK tour (3 dage i Royal + 1 i Boxen)"]],
+      ["Musik (Internationalt)", ["Oasis Turné", "Choosin texas (Længest liggende #1 i USA)", "Bruno Mars album", "Mackelmore", "Fire in a hurricane (GTA VI soundtrack)", "Bad Bunny Halftine show"]],
+      ["TV/Serier", ["Rerservatet", "Harry potter Serie (HBO)", "Søren Torpegaard Lund vinder Melodi Grand Prix", "Mr. Nobody against putin vinder en Oscar (Bedste documentar)", "Uniformen (DR-Serie)", "I Nissernse tjeneste"]],
+      ["Kongehuse", ["Prinsesse Isabella 18-års fødselsdag", "Voldtægtdom til", "Mette-Marit relation til Epstein", "Kong harald død", "Tvillingerne bliver konfirmeret", "Prinsesse Isabella i værnepligt"]],
+      ["Sport (DK)", ["Danmark bliver Verdensmester i håndbold", "Mads P vinder den grønne trøje i Touren", "Vingegaard vinder giro d italia", "Antonsen bliver verdensmester", "Danmark Europamestre i håndbold", "AGF bliver mestre"]],
+      ["Sport (Udlandet)", ["Alcaraz-Sinner dominans (Tennis)", "Spanien vinder VM i fodbold", "Norge roning", "Marathon 2-timer muren bliver brudt", "Cristiano ronaldo forlader Danmark uden at spille", "Vinter-OL"]],
+      ["Tech", ["AI-agenter", "GTA VI", "Krænkerbrille (META-glasses)", "Protester over datacentre", "CPPR-læk", "Apple iPhone Duo"]],
+      ["Memes", ["6/7", "Elizabeth Holmes", "Fruit Love Island (Sexy broccolina, bananito etc)", "Jensen Huang affairs", "Scientology speedrunning", "Temporary closure of the Embassy of Finland, Canberra on 10 November 2026"]],
+      ["ORD", ["Jernmarker (Årets ord 2025)", "Larping", "Menneskeskabt (Årets Ord)", "Manosfære (Optaget i ordbogen)", "Spurgt (udtryk optaget i ordbogen)", "Problemulv (Nomieret til årest ord)"]],
+      ["Politik (DK)", ["Kommunalvalg (2025)", "Vanosplag indørmmer han har taget coke", "Mette frederiksen forbliver statsminister", "Martin Lidegaard vinder injuresag mod Messerschmidt", "Emilie Schytte (Der har en kandidatgrad fra CBS)", "Cecilie Liv Hansen bliver smidt ud LA (Partner var drug-dealer)"]],
+      ["Politik (Udlandet)", ["Donald Trump genindsættes som præsident (2025)", "Hungarn får ny præsident", "The blue Wave", "Bulgarien får EURO", "Ny Premiereminister i UK", "Migrantkrise i Spanien"]],
+      ["Skandaler", ["Jonatan Spang fyret (2025)", "Norsk medalje vinder var utro og ville have hende tilbage", "Alle Elsker Rasmus", "Ed Sheeran/Lukas Graham/Mackelmoore \"Free palestin\" drama", "Medina spiller hos Terma", "Danmarks ældste kvinder er NAZI"]],
+      ["Natur", ["Naturbrænde i Los Angeles (2025)", "Jordskælv i Købe bugt (3.9 på richter skalaen)", "Dronning Margrethe II's Bro (Bliver indviget/Åbner for trafik)", "Pressemøde med skuddræbt ulv på jorden", "Solformørkelse", "Artemis 2 mission"]],
+      ["Online", ["Colplay Kisscam (2025)", "Sønderthon 2.0", "Simbaprisen (ingen kvindelige vindere)", "Kronprins interview med Benjamin Hav", "Robert pattison som 007", "IShowSpeed Afrika-tour"]],
+      ["Business", ["Novo nordisk fyrer 5000 mennesker - Club 5000 (2025)", "Arbejdspladser fjerne mulighed for hjemmearbejde", "Space X går på børsen", "Antrophic går på Børsen", "Bulagrien indfører Euro", "AL Sydbank (Fusion af Sydbank og Arbejdenes Landsbank)"]],
+      ["Militær/Hård magt", ["Danmark køber nye kampfly (2025)", "USA fanger Venezuelas prædisent", "USA angriber Cuba", "Stormagttopmødei kina (Xi Jinping, Trump, Putin)", "Fredsaftale mellem Danmark/Grønland/USA", "Ukraine angreb på Krim-broen"]]
+    ];
+
+    const cards = decks.flatMap(([category, entries]) => entries.map((forbidden, index) => ({
+      category,
+      forbidden,
+      id: `${category}-${index}`
+    })));
+    const storageKey = "hint-nytaar-2026-27-used";
+    const grid = document.querySelector("#cards");
+    let used = readUsed();
+
+    function readUsed() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        return new Set(Array.isArray(saved) ? saved.filter(id => typeof id === "string") : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveUsed() {
+      localStorage.setItem(storageKey, JSON.stringify([...used]));
+    }
+
+    function render() {
+      grid.replaceChildren();
+      cards.forEach((card, index) => {
+        const button = document.createElement("button");
+        const isUsed = used.has(card.id);
+        button.type = "button";
+        button.className = `card${isUsed ? " used" : ""}`;
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-label", `${card.category}, kort ${index + 1}${isUsed ? ", brugt" : ", klik for at afsløre"}`);
+
+        const top = document.createElement("span");
+        top.className = "card-top";
+        const number = document.createElement("span");
+        number.className = "card-number";
+        number.textContent = String(index + 1).padStart(2, "0");
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = isUsed ? "Brugt" : "HINT-kort";
+        top.append(number, badge);
+
+        const title = document.createElement("span");
+        title.className = "category";
+        title.textContent = card.category;
+        const hint = document.createElement("span");
+        hint.className = "hint";
+        hint.textContent = isUsed ? "Spillet — sløret" : "Tryk for at afsløre";
+        button.append(top, title, hint);
+
+        button.addEventListener("click", () => {
+          if (used.has(card.id)) return;
+          if (button.dataset.revealed === "true") {
+            used.add(card.id);
+            saveUsed();
+            render();
+            return;
+          }
+          button.dataset.revealed = "true";
+          button.setAttribute("aria-expanded", "true");
+          hint.textContent = "MÅ IKKE SIGES";
+          const forbidden = document.createElement("span");
+          forbidden.className = "forbidden";
+          forbidden.textContent = card.forbidden;
+          const markUsed = document.createElement("span");
+          markUsed.className = "used-button";
+          markUsed.textContent = "Markér som brugt";
+          button.append(forbidden, markUsed);
+        });
+
+        grid.append(button);
+      });
+      document.querySelector("#remaining").textContent = cards.length - used.size;
+    }
+
+    document.querySelector("#reset").addEventListener("click", () => {
+      used.clear();
+      saveUsed();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
