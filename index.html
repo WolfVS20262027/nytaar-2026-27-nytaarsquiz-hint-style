@@ -305,7 +305,7 @@
     <header>
       <p class="eyebrow">Nytår 2026/27 · selskabsspil</p>
       <h1>HINT<br>forudsigelser</h1>
-      <p class="intro">Træk et kategorikort. Det første punkt er rødt — det må ikke siges. De fem sorte punkter er ordene, holdet skal gætte. Markér kortet som brugt efter turen; det sløres, men kan stadig åbnes igen.</p>
+      <p class="intro">Træk et kategorikort. Det første punkt er rødt — det må ikke siges. De fem sorte punkter er ordene, holdet skal gætte. Brugte kort sløres; tryk igen for at gøre dem tydelige.</p>
     </header>
 
     <section class="toolbar" aria-label="Spilstatus">
@@ -371,7 +371,7 @@
         button.type = "button";
         button.className = `card${isUsed ? " used" : ""}`;
         button.setAttribute("aria-expanded", "false");
-        button.setAttribute("aria-label", `${card.category}, kort ${index + 1}${isUsed ? ", brugt" : ", klik for at afsløre"}`);
+        button.setAttribute("aria-label", `${card.category}, kort ${index + 1}${isUsed ? ", brugt og sløret, klik for at gøre tydeligt igen" : ", klik for at afsløre"}`);
 
         const top = document.createElement("span");
         top.className = "card-top";
@@ -388,7 +388,7 @@
         title.textContent = card.category;
         const hint = document.createElement("span");
         hint.className = "hint";
-        hint.textContent = isUsed ? "Spillet — sløret" : "Tryk for at afsløre";
+        hint.textContent = isUsed ? "Spillet — sløret · tryk for at gøre tydeligt" : "Tryk for at afsløre";
         button.append(top, title, hint);
 
         const printEntries = document.createElement("span");
@@ -403,22 +403,9 @@
 
         button.addEventListener("click", () => {
           if (used.has(card.id)) {
-            if (button.dataset.revealed === "true") {
-              render();
-              return;
-            }
-            button.dataset.revealed = "true";
-            button.setAttribute("aria-expanded", "true");
-            hint.textContent = "Spillet · indhold stadig sløret";
-            const answerList = document.createElement("span");
-            answerList.className = "answer-list";
-            card.entries.forEach(entry => {
-              const item = document.createElement("span");
-              item.className = "answer-entry";
-              item.textContent = entry;
-              answerList.append(item);
-            });
-            button.append(answerList);
+            used.delete(card.id);
+            saveUsed();
+            render();
             return;
           }
           if (button.dataset.revealed === "true") {
